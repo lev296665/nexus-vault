@@ -2,7 +2,8 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -22,9 +23,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.6
+          gradle-version: '8.6'
 
-      - name: Build APK
+      - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
